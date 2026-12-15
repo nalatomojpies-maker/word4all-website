@@ -138,32 +138,51 @@
     .menu a:hover { border-bottom-color: var(--red); }
     html { scroll-padding-top: 76px; }
 
-    /* Demo: kartka z zadaniem */
-    .demo { display: grid; grid-template-columns: .9fr 1.1fr; gap: 28px; align-items: center; }
+    /* Demo: wygląd jak ekran ćwiczenia w grze (te same kolory, kroje i układ) */
     .demo-copy p { margin-bottom: 18px; }
-    .quiz { background: var(--white); border: 2.5px solid var(--ink); border-radius: 22px; box-shadow: 8px 8px 0 var(--ink); padding: 24px 26px; position: relative; }
-    .quiz-top { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: .95rem; color: var(--ink-soft); }
-    .quiz-top b { color: var(--ink); }
-    .track { height: 10px; background: var(--grid); border-radius: 999px; margin: 12px 0 20px; overflow: hidden; }
-    .track i { display: block; height: 100%; width: 0; background: var(--marker); border-right: 2px solid var(--ink); transition: width .3s ease; }
-    .q-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-    .quiz h3 { font-size: clamp(1.4rem, 3vw, 1.8rem); }
-    .say { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); font-size: 1.2rem; cursor: pointer; }
-    .answers { display: grid; gap: 10px; }
-    .answers button { font: inherit; font-weight: 500; text-align: left; padding: 12px 16px; border-radius: 14px; border: 2px solid var(--ink); background: var(--white); color: var(--ink); cursor: pointer; min-height: 48px; }
-    .answers button:hover:not(:disabled) { background: #fff8d6; }
-    .answers button:disabled { cursor: default; }
-    .answers button.good { background: #dff5e3; border-color: #2a8a46; }
-    .answers button.bad { background: #ffe3e1; border-color: var(--red); }
-    .feedback { min-height: 1.6em; margin: 14px 0 10px; font-family: var(--hand); font-size: 1.7rem; color: var(--red); line-height: 1.1; }
-    .quiz .btn { width: 100%; justify-content: center; }
-    .feedback:empty { display: none; }
-    .fb-row { display: flex; align-items: center; gap: 12px; }
-    .fb-row .feedback { margin: 14px 0 10px; }
-    .happy-owl { flex: none; width: 72px; height: 72px; margin: 8px 0 4px; transform-origin: 50% 100%; }
-    .happy-owl.cheer { animation: owl-hop .9s ease-out 2; }
-    @keyframes owl-hop { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-14px) rotate(-6deg); } 50% { transform: translateY(0) rotate(0); } 75% { transform: translateY(-7px) rotate(6deg); } }
-    @media (prefers-reduced-motion: reduce) { .happy-owl.cheer { animation: none; } }
+    .demo { display: grid; grid-template-columns: .9fr 1.1fr; gap: 28px; align-items: center; }
+    .game-demo {
+      --bg: #f1f4ff; --card: #ffffff; --text: #1f2340; --muted: #585d80; --primary: #5b6cff; --accent: #ffb84d;
+      --ok: #22b573; --bad: #ef4f5f; --border: #e1e5fa;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; line-height: 1.45; color: var(--text);
+      background: var(--bg); border: 2.5px solid var(--ink); border-radius: 26px; box-shadow: 8px 8px 0 var(--ink); padding: 16px 16px 18px;
+    }
+    .game-demo button { font-family: inherit; color: inherit; }
+    .gd-round { font-size: 1rem; }
+    .gd-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .gd-round { width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 2px solid var(--border); background: transparent; font-weight: 700; cursor: pointer; flex: none; }
+    .gd-progress { flex: 1; height: 14px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .gd-progress > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--ok), var(--accent)); transition: width .3s; }
+    .gd-count { font-weight: 800; font-size: .9rem; color: var(--muted); min-width: 2.4em; text-align: right; font-variant-numeric: tabular-nums; }
+    .gd-rychu { display: inline-flex; flex: none; line-height: 0; }
+    .gd-rychu.jump { animation: rychu-jump .7s ease-out; }
+    .gd-rychu.shake { animation: rychu-shake .6s ease-in-out; }
+    .gd-icon { font-size: 1.6rem; }
+    .gd-emoji .art { display: block; width: 1em; height: 1em; margin: 0 auto; }
+    .gd-speak { border: 0; background: var(--card); border-radius: 50%; width: 44px; height: 44px; font-size: 1.2rem; cursor: pointer; vertical-align: middle; }
+    .gd-stage { text-align: center; }
+    .gd-chip { display: flex; width: fit-content; max-width: 100%; flex-wrap: wrap; justify-content: center; gap: 4px 8px; margin: 4px auto 2px; padding: 4px 12px; background: var(--bg); border: 2px solid var(--border); border-radius: 999px; font-size: .85rem; font-weight: 800; color: var(--primary); }
+    .gd-chip .task { color: var(--muted); font-weight: 700; }
+    .gd-chip .task::before { content: "·"; margin-right: 8px; }
+    .gd-emoji { font-size: 4.6rem; line-height: 1.15; margin: 6px 0; animation: gd-pop .4s; }
+    .gd-prompt { font-size: clamp(1.8rem, 6vw, 2.4rem); font-weight: 800; margin: 6px 0 4px; }
+    .gd-hint { color: var(--muted); margin: 0 0 8px; }
+    .gd-options { display: grid; gap: 10px; margin-top: 12px; grid-template-columns: 1fr 1fr; }
+    .gd-option { padding: 14px; font-size: 1.1rem; border: 3px solid var(--border); background: var(--card); border-radius: 18px; cursor: pointer; font-weight: 700; transition: transform .1s; min-height: 56px; }
+    .gd-option:hover { border-color: var(--primary); }
+    .gd-option:active { transform: scale(.97); }
+    .gd-option.correct { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .gd-option.wrong { background: var(--bad); border-color: var(--bad); color: #fff; animation: gd-shake .35s; }
+    .gd-stage.answered .gd-option { cursor: default; }
+    .gd-end h3 { font-size: 1.5rem; font-weight: 800; margin: 6px 0 2px; font-family: inherit; }
+    .gd-end p { color: var(--muted); margin: 0 0 14px; }
+    .gd-primary { border: 2px solid var(--primary); background: var(--primary); color: #fff !important; border-radius: 18px; padding: 14px 26px; font-weight: 700; font-size: 1.1rem; cursor: pointer; width: 100%; }
+    @media (max-width: 560px) { .gd-options { grid-template-columns: 1fr; } .gd-emoji { font-size: 4rem; } }
+    @keyframes gd-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    @keyframes gd-pop { 0% { transform: scale(.3); opacity: 0; } 70% { transform: scale(1.12); } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes rychu-jump { 0% { transform: translateY(0); } 30% { transform: translateY(-14px) rotate(-6deg); } 60% { transform: translateY(0) rotate(4deg); } 80% { transform: translateY(-5px); } 100% { transform: translateY(0); } }
+    @keyframes rychu-shake { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-12deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(5deg); } }
+    @media (prefers-reduced-motion: reduce) { .gd-rychu.jump, .gd-rychu.shake, .gd-option.wrong, .gd-emoji { animation: none; } }
 
     /* Klasy: wybór 0–8 */
     .grades { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
@@ -346,32 +365,24 @@
     <div class="wrap demo">
       <div class="demo-copy">
         <h2>Spróbuj, zanim zainstalujesz</h2>
-        <p class="muted">Trzy pytania, tak jak w zadaniu dnia. Za dobrą odpowiedź są klejnoty, a Rychu wystawia ocenę.</p>
+        <p class="muted">Trzy pytania ze słówek i obrazków z gry, za każdym razem inne. Za dobrą odpowiedź są klejnoty, a Rychu wystawia ocenę.</p>
         <a class="btn go app-link" href="https://nalatomojpies-maker.github.io/word4all-game/">Pełna aplikacja</a>
       </div>
-      <div class="quiz" aria-live="polite">
-        <div class="quiz-top"><span id="qcount">Pytanie 1 z 3</span><b id="qscore">💎 0</b></div>
-        <div class="track" aria-hidden="true"><i id="qbar"></i></div>
-        <div class="q-row"><h3 id="qtext">Co znaczy „apple”?</h3><button type="button" class="say" id="qsay" aria-label="Posłuchaj wymowy" hidden>🔊</button></div>
-        <div class="answers" id="qanswers"><button type="button">jabłko</button><button type="button">gruszka</button><button type="button">banan</button></div>
-        <div class="fb-row">
-        <svg class="happy-owl" id="qowl" viewBox="0 0 120 120" aria-hidden="true" hidden>
-          <ellipse cx="22" cy="52" rx="11" ry="27" fill="#6e4520" stroke="#24306b" stroke-width="3" transform="rotate(-38 22 52)"/>
-          <ellipse cx="98" cy="52" rx="11" ry="27" fill="#6e4520" stroke="#24306b" stroke-width="3" transform="rotate(38 98 52)"/>
-          <ellipse cx="60" cy="70" rx="36" ry="42" fill="#8a5a2b" stroke="#24306b" stroke-width="3"/>
-          <path d="M34 36 38 16l14 13zM86 36l-4-20-14 13z" fill="#8a5a2b" stroke="#24306b" stroke-width="3" stroke-linejoin="round"/>
-          <ellipse cx="60" cy="84" rx="23" ry="26" fill="#f6dfb8"/>
-          <path d="M48 82q5 4 10 0M62 90q5 4 10 0M52 98q5 4 10 0" stroke="#d6ad73" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-          <circle cx="46" cy="52" r="14" fill="#fff" stroke="#24306b" stroke-width="3"/>
-          <circle cx="74" cy="52" r="14" fill="#fff" stroke="#24306b" stroke-width="3"/>
-          <path d="M39 55q7-9 14 0M67 55q7-9 14 0" stroke="#24306b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-          <ellipse cx="34" cy="66" rx="5" ry="3" fill="#ff8fa3" opacity=".7"/><ellipse cx="86" cy="66" rx="5" ry="3" fill="#ff8fa3" opacity=".7"/>
-          <path d="M53 62h14l-7 10z" fill="#f5a524" stroke="#24306b" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M45 111l-6 7h14zM75 111l-6 7h14z" fill="#f5a524" stroke="#24306b" stroke-width="2" stroke-linejoin="round"/>
-        </svg>
-        <p class="feedback" id="qfeedback"></p>
+      <div class="game-demo">
+        <div class="gd-head">
+          <button type="button" class="gd-round" id="gdQuit" aria-label="Zacznij od nowa">✕</button>
+          <div class="gd-progress" aria-hidden="true"><div id="gdBar"></div></div>
+          <span class="gd-count" id="gdCount" aria-live="polite">0/3</span>
+          <span class="gd-rychu" id="gdRychu" aria-hidden="true"></span>
+          <b class="gd-icon" title="Test wyboru" aria-hidden="true">✅</b>
         </div>
-        <button type="button" class="btn go" id="qnext" hidden>Dalej</button>
+        <div class="gd-stage" id="gdStage" aria-live="polite">
+          <div class="gd-chip"><span>🍎 Jedzenie</span><span class="task">znaczenie po polsku</span></div>
+          <div class="gd-emoji" aria-hidden="true">🍎</div>
+          <div class="gd-prompt">apple</div>
+          <p class="gd-hint">Wybierz polskie znaczenie</p>
+          <div class="gd-options"><button type="button" class="gd-option">jabłko</button><button type="button" class="gd-option">gruszka</button><button type="button" class="gd-option">chleb</button><button type="button" class="gd-option">mleko</button></div>
+        </div>
         <noscript><p>Włącz JavaScript, żeby zagrać w demo.</p></noscript>
       </div>
     </div>
@@ -587,63 +598,97 @@
 <script>
 {
   const $ = (id) => document.getElementById(id);
-  // Demo: trzy pytania jak w zadaniu dnia
-  const QS = [
-    { q: "Co znaczy „apple”?", say: "apple", a: ["jabłko", "gruszka", "banan"], ok: 0 },
-    { q: "Uzupełnij: She ___ happy.", say: "She is happy.", a: ["am", "is", "are"], ok: 1 },
-    { q: "Ktoś mówi „Thank you!”. Co odpowiesz?", say: "Thank you!", a: ["Good night!", "See you!", "You're welcome!"], ok: 2 },
-  ];
-  const PRAISE = ["Brawo!", "Super!", "Świetnie!"];
-  let qi = 0, score = 0, good = 0;
+  // Demo: ten sam ekran co „Test wyboru” w grze
+  // 30 słówek z gry (6 tematów po 5 słów, z obrazkami z gry). Każda gra losuje 3 pytania z różnych tematów.
+  const POOL = [{"chip":"🐾 Zwierzę","w":[["cat","kot","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M16 48 L22 12 L46 30Z\" fill=\"#f4a259\"/><path d=\"M84 48 L78 12 L54 30Z\" fill=\"#f4a259\"/><path d=\"M24 38 L26 22 L38 31Z\" fill=\"#ffb3c1\"/><path d=\"M76 38 L74 22 L62 31Z\" fill=\"#ffb3c1\"/><circle cx=\"50\" cy=\"56\" r=\"34\" fill=\"#f4a259\"/><path d=\"M44 24 L44 33 M50 22 L50 32 M56 24 L56 33\" fill=\"none\" stroke=\"#c77d36\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"37\" cy=\"52\" r=\"5.5\" fill=\"#222\"/><circle cx=\"63\" cy=\"52\" r=\"5.5\" fill=\"#222\"/><circle cx=\"38.5\" cy=\"50.5\" r=\"1.8333333333333333\" fill=\"#fff\"/><circle cx=\"64.5\" cy=\"50.5\" r=\"1.8333333333333333\" fill=\"#fff\"/><path d=\"M45 62 L55 62 L50 68Z\" fill=\"#e64980\"/><path d=\"M50 68 L50 72 M50 72 Q44 77 38 72 M50 72 Q56 77 62 72\" fill=\"none\" stroke=\"#6c3b1f\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M12 60 L32 64 M12 70 L32 68 M88 60 L68 64 M88 70 L68 68\" fill=\"none\" stroke=\"#6c3b1f\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"],["dog","pies","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><ellipse cx=\"20\" cy=\"52\" rx=\"13\" ry=\"28\" fill=\"#8d5524\" transform=\"rotate(10 20 52)\"/><ellipse cx=\"80\" cy=\"52\" rx=\"13\" ry=\"28\" fill=\"#8d5524\" transform=\"rotate(-10 80 52)\"/><circle cx=\"50\" cy=\"52\" r=\"30\" fill=\"#e9b872\"/><ellipse cx=\"50\" cy=\"68\" rx=\"18\" ry=\"14\" fill=\"#fbe3b8\"/><circle cx=\"38\" cy=\"46\" r=\"4.5\" fill=\"#222\"/><circle cx=\"62\" cy=\"46\" r=\"4.5\" fill=\"#222\"/><circle cx=\"39.5\" cy=\"44.5\" r=\"1.5\" fill=\"#fff\"/><circle cx=\"63.5\" cy=\"44.5\" r=\"1.5\" fill=\"#fff\"/><ellipse cx=\"50\" cy=\"62\" rx=\"7.5\" ry=\"5.5\" fill=\"#222\"/><ellipse cx=\"50\" cy=\"80\" rx=\"6\" ry=\"5\" fill=\"#ff6b81\"/><path d=\"M50 67 L50 72 M42 73 Q50 80 58 73\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"],["bird","ptak","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M8 52 L28 48 L26 62Z\" fill=\"#1c7ed6\"/><ellipse cx=\"46\" cy=\"58\" rx=\"28\" ry=\"22\" fill=\"#4dabf7\"/><circle cx=\"66\" cy=\"38\" r=\"16\" fill=\"#4dabf7\"/><path d=\"M80 36 L97 43 L80 48Z\" fill=\"#ffa94d\"/><circle cx=\"70\" cy=\"35\" r=\"3.5\" fill=\"#222\"/><ellipse cx=\"42\" cy=\"60\" rx=\"15\" ry=\"9\" fill=\"#1c7ed6\" transform=\"rotate(-20 42 60)\"/><path d=\"M42 80 L42 92 M54 80 L54 92\" fill=\"none\" stroke=\"#ffa94d\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"],["fish","ryba","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M70 50 L94 30 L94 70Z\" fill=\"#ff922b\"/><ellipse cx=\"44\" cy=\"50\" rx=\"32\" ry=\"22\" fill=\"#ffa94d\"/><path d=\"M30 30 Q44 14 58 30Z\" fill=\"#ff922b\"/><circle cx=\"26\" cy=\"46\" r=\"4.5\" fill=\"#222\"/><circle cx=\"27.5\" cy=\"44.5\" r=\"1.5\" fill=\"#fff\"/><path d=\"M18 56 Q22 60 18 64\" fill=\"none\" stroke=\"#e8590c\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M44 38 Q50 50 44 62 M54 38 Q60 50 54 62\" fill=\"none\" stroke=\"#e8590c\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"],["rabbit","królik","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><ellipse cx=\"36\" cy=\"24\" rx=\"9\" ry=\"24\" fill=\"#f1f3f5\" stroke=\"#ced4da\" stroke-width=\"1.5\"/><ellipse cx=\"64\" cy=\"24\" rx=\"9\" ry=\"24\" fill=\"#f1f3f5\" stroke=\"#ced4da\" stroke-width=\"1.5\"/><ellipse cx=\"36\" cy=\"26\" rx=\"4.5\" ry=\"17\" fill=\"#ffc9de\"/><ellipse cx=\"64\" cy=\"26\" rx=\"4.5\" ry=\"17\" fill=\"#ffc9de\"/><circle cx=\"50\" cy=\"62\" r=\"29\" fill=\"#f1f3f5\" stroke=\"#ced4da\" stroke-width=\"1.5\"/><circle cx=\"39\" cy=\"58\" r=\"4\" fill=\"#222\"/><circle cx=\"61\" cy=\"58\" r=\"4\" fill=\"#222\"/><circle cx=\"40.5\" cy=\"56.5\" r=\"1.3333333333333333\" fill=\"#fff\"/><circle cx=\"62.5\" cy=\"56.5\" r=\"1.3333333333333333\" fill=\"#fff\"/><circle cx=\"50\" cy=\"67\" r=\"3.5\" fill=\"#f783ac\"/><path d=\"M50 70 L50 74 M44 76 Q50 80 56 76\" fill=\"none\" stroke=\"#868e96\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"46\" y=\"76\" width=\"4\" height=\"6\" rx=\"1\" fill=\"#fff\" stroke=\"#ced4da\"/><rect x=\"51\" y=\"76\" width=\"4\" height=\"6\" rx=\"1\" fill=\"#fff\" stroke=\"#ced4da\"/></svg>"]]},{"chip":"🍽️ Jedzenie lub picie","w":[["milk","mleko","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M28 34 L72 34 L72 92 L28 92Z\" fill=\"#fff\" stroke=\"#ced4da\" stroke-width=\"2.5\"/><path d=\"M28 34 L50 12 L72 34Z\" fill=\"#e9ecef\" stroke=\"#ced4da\" stroke-width=\"2.5\"/><rect x=\"28\" y=\"50\" width=\"44\" height=\"24\" rx=\"0\" fill=\"#4dabf7\"/><circle cx=\"42\" cy=\"62\" r=\"6\" fill=\"#fff\"/><circle cx=\"58\" cy=\"60\" r=\"4\" fill=\"#fff\"/><circle cx=\"52\" cy=\"68\" r=\"3\" fill=\"#fff\"/></svg>"],["bread","chleb","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M12 62 Q8 30 34 28 Q50 20 66 28 Q92 30 88 62 L88 78 Q88 88 78 88 L22 88 Q12 88 12 78Z\" fill=\"#e0a458\"/><path d=\"M32 36 L40 52 M50 32 L58 50 M68 36 L74 52\" fill=\"none\" stroke=\"#b8741a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"34\" cy=\"42\" rx=\"10\" ry=\"4\" fill=\"#f7d29a\" opacity=\".6\"/></svg>"],["cake","ciasto","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><rect x=\"12\" y=\"64\" width=\"76\" height=\"24\" rx=\"5\" fill=\"#c68642\"/><rect x=\"12\" y=\"50\" width=\"76\" height=\"14\" rx=\"0\" fill=\"#fff3bf\"/><path d=\"M12 50 Q22 38 32 50 Q42 38 52 50 Q62 38 72 50 Q82 38 88 50Z\" fill=\"#f783ac\"/><path d=\"M50 34 L50 24\" fill=\"none\" stroke=\"#e03131\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"50\" cy=\"40\" r=\"6\" fill=\"#e03131\"/><ellipse cx=\"50\" cy=\"18\" rx=\"3\" ry=\"6\" fill=\"#ffd43b\"/></svg>"],["egg","jajko","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><ellipse cx=\"50\" cy=\"56\" rx=\"25\" ry=\"32\" fill=\"#fff8e1\" stroke=\"#e0c9a6\" stroke-width=\"3\"/><ellipse cx=\"40\" cy=\"42\" rx=\"6\" ry=\"11\" fill=\"#fff\" opacity=\".7\" transform=\"rotate(20 40 42)\"/><path d=\"M30 82 Q50 96 70 82\" fill=\"none\" stroke=\"#d9a066\" stroke-width=\"3\" opacity=\".4\"/></svg>"],["juice","sok","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M26 24 L74 24 L67 90 L33 90Z\" fill=\"#ffa94d\" stroke=\"#fd7e14\" stroke-width=\"2\"/><path d=\"M29 34 L71 34\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" opacity=\".5\"/><circle cx=\"28\" cy=\"24\" r=\"11\" fill=\"#fd7e14\"/><circle cx=\"28\" cy=\"24\" r=\"7\" fill=\"#ffd8a8\"/><path d=\"M60 8 L56 44\" fill=\"none\" stroke=\"#e03131\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>"]]},{"chip":"🍎 Owoc lub warzywo","w":[["apple","jabłko","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"37\" cy=\"58\" r=\"28\" fill=\"#e03131\"/><circle cx=\"63\" cy=\"58\" r=\"28\" fill=\"#e03131\"/><ellipse cx=\"50\" cy=\"40\" rx=\"12\" ry=\"6\" fill=\"#c92a2a\"/><path d=\"M50 38 Q50 22 60 14\" fill=\"none\" stroke=\"#6d4c1f\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M54 24 Q70 10 82 24 Q66 32 54 24Z\" fill=\"#51cf66\"/><ellipse cx=\"32\" cy=\"56\" rx=\"6\" ry=\"11\" fill=\"#fff\" opacity=\".3\"/></svg>"],["banana","banan","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M14 28 Q26 90 84 72 Q92 68 84 62 Q44 70 30 22 Q22 18 14 28Z\" fill=\"#ffd43b\" stroke=\"#f59f00\" stroke-width=\"2\"/><path d=\"M12 26 L20 18 L24 28Z\" fill=\"#6d4c1f\"/><circle cx=\"86\" cy=\"66\" r=\"4\" fill=\"#6d4c1f\"/></svg>"],["orange","pomarańcza","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"54\" r=\"36\" fill=\"#fd7e14\"/><ellipse cx=\"36\" cy=\"40\" rx=\"10\" ry=\"6\" fill=\"#fff\" opacity=\".35\" transform=\"rotate(-30 36 40)\"/><path d=\"M50 20 Q62 6 76 16 Q64 28 50 20Z\" fill=\"#51cf66\"/><circle cx=\"50\" cy=\"22\" r=\"3\" fill=\"#2b8a3e\"/><circle cx=\"40\" cy=\"62\" r=\"1.6\" fill=\"#e8590c\"/><circle cx=\"58\" cy=\"70\" r=\"1.6\" fill=\"#e8590c\"/><circle cx=\"66\" cy=\"52\" r=\"1.6\" fill=\"#e8590c\"/><circle cx=\"48\" cy=\"50\" r=\"1.6\" fill=\"#e8590c\"/></svg>"],["strawberry","truskawka","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M50 92 Q14 62 16 36 Q20 22 50 28 Q80 22 84 36 Q86 62 50 92Z\" fill=\"#e03131\"/><path d=\"M30 28 L40 18 L50 26 L60 18 L70 28 L50 34Z\" fill=\"#51cf66\"/><ellipse cx=\"36\" cy=\"44\" rx=\"2\" ry=\"3\" fill=\"#ffe066\"/><ellipse cx=\"52\" cy=\"42\" rx=\"2\" ry=\"3\" fill=\"#ffe066\"/><ellipse cx=\"66\" cy=\"46\" rx=\"2\" ry=\"3\" fill=\"#ffe066\"/><ellipse cx=\"42\" cy=\"58\" rx=\"2\" ry=\"3\" fill=\"#ffe066\"/><ellipse cx=\"58\" cy=\"58\" rx=\"2\" ry=\"3\" fill=\"#ffe066\"/><ellipse cx=\"50\" cy=\"72\" rx=\"2\" ry=\"3\" fill=\"#ffe066\"/><ellipse cx=\"34\" cy=\"62\" rx=\"2\" ry=\"3\" fill=\"#ffe066\"/><ellipse cx=\"68\" cy=\"62\" rx=\"2\" ry=\"3\" fill=\"#ffe066\"/></svg>"],["grapes","winogrona","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M50 18 Q50 8 60 6\" fill=\"none\" stroke=\"#6d4c1f\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M52 14 Q68 4 80 16 Q64 24 52 14Z\" fill=\"#51cf66\"/><circle cx=\"34\" cy=\"32\" r=\"10\" fill=\"#7950f2\"/><circle cx=\"50\" cy=\"30\" r=\"10\" fill=\"#7950f2\"/><circle cx=\"66\" cy=\"32\" r=\"10\" fill=\"#7950f2\"/><circle cx=\"26\" cy=\"48\" r=\"10\" fill=\"#7950f2\"/><circle cx=\"42\" cy=\"48\" r=\"10\" fill=\"#7950f2\"/><circle cx=\"58\" cy=\"48\" r=\"10\" fill=\"#7950f2\"/><circle cx=\"74\" cy=\"48\" r=\"10\" fill=\"#7950f2\"/><circle cx=\"34\" cy=\"64\" r=\"10\" fill=\"#7950f2\"/><circle cx=\"50\" cy=\"64\" r=\"10\" fill=\"#7950f2\"/><circle cx=\"66\" cy=\"64\" r=\"10\" fill=\"#7950f2\"/><circle cx=\"42\" cy=\"80\" r=\"10\" fill=\"#7950f2\"/><circle cx=\"58\" cy=\"80\" r=\"10\" fill=\"#7950f2\"/><circle cx=\"50\" cy=\"92\" r=\"10\" fill=\"#7950f2\"/><circle cx=\"31\" cy=\"28\" r=\"3\" fill=\"#fff\" opacity=\".5\"/><circle cx=\"47\" cy=\"44\" r=\"3\" fill=\"#fff\" opacity=\".5\"/></svg>"]]},{"chip":"👕 Ubranie","w":[["hat","kapelusz","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><ellipse cx=\"50\" cy=\"66\" rx=\"44\" ry=\"13\" fill=\"#e0a458\"/><path d=\"M28 66 Q28 28 50 28 Q72 28 72 66Z\" fill=\"#e0a458\"/><rect x=\"28\" y=\"52\" width=\"44\" height=\"9\" rx=\"0\" fill=\"#e03131\"/><ellipse cx=\"40\" cy=\"40\" rx=\"6\" ry=\"9\" fill=\"#f7d29a\" opacity=\".6\"/></svg>"],["shoes","buty","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><g transform=\"translate(9 1) scale(.9)\"><path d=\"M5 45L9 16Q18 23 30 16L42 9Q47 6 52 16Q57 29 81 32Q97 34 95 48L90 52H51L34 48L31 52H5Z\" fill=\"#965932\" stroke=\"#38251f\" stroke-width=\"3\"/><path d=\"M6 45H94L90 52H50L34 48L30 52H6Z\" fill=\"#38251f\"/><path d=\"M38 19L50 15M43 25L54 21M49 31L59 27\" stroke=\"#fbe7b4\" stroke-width=\"3\"/></g><g transform=\"translate(0 39)\"><path d=\"M5 45L9 16Q18 23 30 16L42 9Q47 6 52 16Q57 29 81 32Q97 34 95 48L90 52H51L34 48L31 52H5Z\" fill=\"#965932\" stroke=\"#38251f\" stroke-width=\"3\"/><path d=\"M6 45H94L90 52H50L34 48L30 52H6Z\" fill=\"#38251f\"/><path d=\"M38 19L50 15M43 25L54 21M49 31L59 27\" stroke=\"#fbe7b4\" stroke-width=\"3\"/></g></svg>"],["socks","skarpetki","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M34 8 L62 8 L62 54 Q88 58 88 76 Q88 90 70 90 Q50 90 44 70 L34 54Z\" fill=\"#ff8787\"/><rect x=\"34\" y=\"14\" width=\"28\" height=\"8\" rx=\"0\" fill=\"#fff\"/><rect x=\"34\" y=\"28\" width=\"28\" height=\"8\" rx=\"0\" fill=\"#fff\"/><path d=\"M44 70 Q50 90 70 90 Q88 90 88 76 Q86 66 74 60 Q62 80 44 70Z\" fill=\"#e03131\"/></svg>"],["T-shirt","koszulka","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M30 12 L8 28 L20 46 L32 40 L32 90 L68 90 L68 40 L80 46 L92 28 L70 12 Q50 26 30 12Z\" fill=\"#4dabf7\"/><path d=\"M36 12 Q50 24 64 12\" fill=\"none\" stroke=\"#1c7ed6\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"62\" r=\"8\" fill=\"#ffd43b\"/></svg>"],["dress","sukienka","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M38 8 L46 8 L50 22 L54 8 L62 8 L60 38 L86 92 L14 92 L40 38Z\" fill=\"#f06595\"/><rect x=\"40\" y=\"36\" width=\"20\" height=\"6\" rx=\"0\" fill=\"#c2255c\"/><circle cx=\"30\" cy=\"76\" r=\"3\" fill=\"#fff\" opacity=\".7\"/><circle cx=\"50\" cy=\"82\" r=\"3\" fill=\"#fff\" opacity=\".7\"/><circle cx=\"70\" cy=\"74\" r=\"3\" fill=\"#fff\" opacity=\".7\"/></svg>"]]},{"chip":"🧸 Zabawka lub święto","w":[["ball","piłka","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#ff6b6b\"/><path d=\"M13 40 Q50 28 87 40 L87 60 Q50 72 13 60Z\" fill=\"#fff\"/><path d=\"M13 50 Q50 40 87 50\" fill=\"none\" stroke=\"#fcc419\" stroke-width=\"5\"/><ellipse cx=\"34\" cy=\"30\" rx=\"11\" ry=\"6\" fill=\"#fff\" opacity=\".4\" transform=\"rotate(-35 34 30)\"/><circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"none\" stroke=\"#c92a2a\" stroke-width=\"2\"/></svg>"],["kite","latawiec","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M50 6 L84 42 L50 82 L16 42Z\" fill=\"#fa5252\"/><path d=\"M50 6 L84 42 L50 42Z\" fill=\"#ffd43b\"/><path d=\"M16 42 L50 82 L50 42Z\" fill=\"#ffd43b\"/><path d=\"M50 6 L50 82 M16 42 L84 42\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M50 82 Q36 88 46 94 Q56 98 48 100\" fill=\"none\" stroke=\"#495057\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 90 L48 86 L48 94Z\" fill=\"#339af0\"/><path d=\"M58 94 L50 92 L52 99Z\" fill=\"#51cf66\"/></svg>"],["balloon","balon","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><ellipse cx=\"50\" cy=\"34\" rx=\"27\" ry=\"31\" fill=\"#f06595\"/><ellipse cx=\"40\" cy=\"22\" rx=\"7\" ry=\"11\" fill=\"#fff\" opacity=\".6\"/><path d=\"M50 64L44 72H56Z\" fill=\"#c2255c\"/><path d=\"M50 72Q65 83 46 98\" fill=\"none\" stroke=\"#495057\" stroke-width=\"2\"/></svg>"],["puzzle","układanka","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M15 15H43Q30 36 50 36T57 15H85V43Q64 30 64 50T85 57V85H57Q70 64 50 64T43 85H15V57Q36 70 36 50T15 43Z\" fill=\"#7950f2\"/></svg>"],["block","klocek","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M12 30L50 10L88 30V75L50 94L12 75Z\" fill=\"#f59f00\"/><path d=\"M12 30L50 50L88 30M50 50V94\" fill=\"none\" stroke=\"#9c6500\" stroke-width=\"3\"/></svg>"]]},{"chip":"🎒 Przedmiot szkolny","w":[["book","książka","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><rect x=\"16\" y=\"12\" width=\"68\" height=\"78\" rx=\"6\" fill=\"#1c7ed6\"/><rect x=\"16\" y=\"12\" width=\"10\" height=\"78\" rx=\"4\" fill=\"#1864ab\"/><rect x=\"36\" y=\"24\" width=\"36\" height=\"26\" rx=\"3\" fill=\"#fff\"/><path d=\"M42 33 L66 33 M42 41 L60 41\" fill=\"none\" stroke=\"#74c0fc\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"30\" y=\"86\" width=\"50\" height=\"4\" rx=\"2\" fill=\"#e9ecef\"/></svg>"],["pen","długopis","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><g transform=\"rotate(40 50 50)\"><rect x=\"42\" y=\"6\" width=\"16\" height=\"70\" rx=\"6\" fill=\"#339af0\"/><rect x=\"42\" y=\"6\" width=\"16\" height=\"18\" rx=\"6\" fill=\"#1864ab\"/><path d=\"M42 76 L58 76 L50 94Z\" fill=\"#343a40\"/><path d=\"M62 12 L62 36\" fill=\"none\" stroke=\"#ced4da\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>"],["pencil","ołówek","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><g transform=\"rotate(-40 50 50)\"><rect x=\"42\" y=\"6\" width=\"16\" height=\"10\" rx=\"4\" fill=\"#f783ac\"/><rect x=\"42\" y=\"15\" width=\"16\" height=\"7\" rx=\"0\" fill=\"#adb5bd\"/><rect x=\"42\" y=\"22\" width=\"16\" height=\"48\" rx=\"0\" fill=\"#ffd43b\"/><path d=\"M50 22 L50 70\" fill=\"none\" stroke=\"#fab005\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M42 70 L58 70 L50 92Z\" fill=\"#f1c27d\"/><path d=\"M47 83 L53 83 L50 92Z\" fill=\"#343a40\"/></g></svg>"],["ruler","linijka","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><g transform=\"rotate(-35 50 50)\"><rect x=\"8\" y=\"36\" width=\"84\" height=\"28\" rx=\"4\" fill=\"#ffe066\" stroke=\"#f59f00\" stroke-width=\"2\"/><path d=\"M16 36 L16 54\" fill=\"none\" stroke=\"#8d6e00\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M26 36 L26 48\" fill=\"none\" stroke=\"#8d6e00\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M36 36 L36 54\" fill=\"none\" stroke=\"#8d6e00\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M46 36 L46 48\" fill=\"none\" stroke=\"#8d6e00\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M56 36 L56 54\" fill=\"none\" stroke=\"#8d6e00\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M66 36 L66 48\" fill=\"none\" stroke=\"#8d6e00\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M76 36 L76 54\" fill=\"none\" stroke=\"#8d6e00\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M86 36 L86 48\" fill=\"none\" stroke=\"#8d6e00\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>"],["rubber","gumka","<svg class=\"art\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><rect x=\"18\" y=\"32\" width=\"64\" height=\"36\" rx=\"7\" fill=\"#f783ac\"/><path d=\"M51 32H75Q82 32 82 39V61Q82 68 75 68H51Z\" fill=\"#74c0fc\"/></svg>"]]}];
+  const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function drawSet() {
+    return shuffle(POOL).slice(0, 3).map((topic) => {
+      const [word, ...rest] = shuffle(topic.w);
+      const wrong = []; for (const w of rest) { if (wrong.length === 3) break; if (w[1] !== word[1] && !wrong.includes(w[1])) wrong.push(w[1]); }
+      const a = shuffle([word[1], ...wrong]);
+      return { chip: topic.chip, pic: word[2], word: word[0], a, ok: a.indexOf(word[1]) };
+    });
+  }
+  let QS = drawSet();
+  const MARKS = { 6: "celujący", 5: "bardzo dobry", 4: "dobry", 3: "dostateczny", 2: "dopuszczający", 1: "niedostateczny" };
+  let qi = 0, good = 0, locked = false, timer = 0;
   const canSpeak = "speechSynthesis" in window;
   function speak(text) {
     try { const u = new SpeechSynthesisUtterance(text); u.lang = "en-GB"; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
   }
-  function owl(show) {
-    const o = $("qowl"); o.toggleAttribute("hidden", !show); o.classList.remove("cheer");
-    if (show) { void o.getBoundingClientRect(); o.classList.add("cheer"); }
+  function rychuSvg(mood, size) {
+    const cheer = mood === "cheer", sad = mood === "sad";
+    const lw = cheer ? '<ellipse cx="20" cy="52" rx="8" ry="20" fill="#7d5430" transform="rotate(-35 20 52)"/>' : '<ellipse cx="22" cy="78" rx="9" ry="20" fill="#7d5430" transform="rotate(12 22 78)"/>';
+    const rw = cheer ? '<ellipse cx="100" cy="52" rx="8" ry="20" fill="#7d5430" transform="rotate(35 100 52)"/>' : '<ellipse cx="98" cy="78" rx="9" ry="20" fill="#7d5430" transform="rotate(-12 98 78)"/>';
+    const brows = sad ? '<path d="M36 40 L54 46" stroke="#4a2e14" stroke-width="3" stroke-linecap="round"/><path d="M84 40 L66 46" stroke="#4a2e14" stroke-width="3" stroke-linecap="round"/>' : "";
+    const py = sad ? 60 : 57;
+    const sparkles = cheer ? '<text x="4" y="22" font-size="16">✨</text><text x="96" y="22" font-size="16">✨</text>' : "";
+    const tear = sad ? '<ellipse cx="44" cy="72" rx="2.5" ry="4" fill="#6ec1ff"/>' : "";
+    return '<svg viewBox="0 0 120 124" width="' + size + '" height="' + size + '">' +
+      '<ellipse cx="60" cy="118" rx="28" ry="5" fill="rgba(0,0,0,.14)"/>' + lw + rw +
+      '<path d="M30 40 L24 14 L48 32 Z" fill="#7d5430"/><path d="M90 40 L96 14 L72 32 Z" fill="#7d5430"/>' +
+      '<ellipse cx="60" cy="72" rx="38" ry="42" fill="#9a6b3f"/><ellipse cx="60" cy="86" rx="23" ry="26" fill="#f3d9a8"/>' +
+      '<ellipse cx="60" cy="54" rx="33" ry="27" fill="#b98558"/>' +
+      '<path d="M27 42 Q60 26 93 42 L93 51 Q60 36 27 51 Z" fill="#ff4d4d"/><path d="M90 44 L108 36 L104 52 Z" fill="#e03131"/>' +
+      '<circle cx="45" cy="58" r="13" fill="#fff"/><circle cx="75" cy="58" r="13" fill="#fff"/>' +
+      '<circle cx="47" cy="' + py + '" r="6" fill="#222"/><circle cx="73" cy="' + py + '" r="6" fill="#222"/>' +
+      '<circle cx="49" cy="' + (py - 2) + '" r="2" fill="#fff"/><circle cx="75" cy="' + (py - 2) + '" r="2" fill="#fff"/>' +
+      brows + tear + '<path d="M54 66 L66 66 L60 78 Z" fill="#ffb02e"/>' +
+      '<ellipse cx="48" cy="116" rx="9" ry="4" fill="#ffb02e"/><ellipse cx="72" cy="116" rx="9" ry="4" fill="#ffb02e"/>' + sparkles + '</svg>';
+  }
+  let rychuTimer = 0;
+  function rychu(mood, stay) {
+    const h = $("gdRychu");
+    h.innerHTML = rychuSvg(mood, 46);
+    h.classList.remove("jump", "shake"); void h.offsetWidth;
+    if (mood === "cheer") h.classList.add("jump");
+    if (mood === "sad") h.classList.add("shake");
+    clearTimeout(rychuTimer);
+    if (mood !== "happy" && !stay) rychuTimer = setTimeout(() => { h.innerHTML = rychuSvg("happy", 46); h.classList.remove("jump", "shake"); }, 1300);
+  }
+  function progress() {
+    $("gdCount").textContent = qi + "/3";
+    $("gdBar").style.width = (qi / 3 * 100) + "%";
   }
   function render() {
-    const q = QS[qi];
-    $("qcount").textContent = "Pytanie " + (qi + 1) + " z 3";
-    $("qtext").textContent = q.q;
-    $("qscore").textContent = "💎 " + score;
-    $("qbar").style.width = (qi / 3 * 100) + "%";
-    $("qfeedback").textContent = "";
-    owl(false);
-    $("qnext").hidden = true;
-    $("qsay").hidden = !canSpeak;
-    const box = $("qanswers"); box.replaceChildren();
+    const q = QS[qi], st = $("gdStage");
+    locked = false; st.className = "gd-stage"; progress();
+    st.innerHTML = '<div class="gd-chip"><span></span><span class="task">znaczenie po polsku</span></div><div class="gd-emoji" aria-hidden="true"></div><div class="gd-prompt"></div><p class="gd-hint">Wybierz polskie znaczenie</p><div class="gd-options"></div>';
+    st.querySelector(".gd-chip span").textContent = q.chip;
+    st.querySelector(".gd-emoji").innerHTML = q.pic;
+    const pr = st.querySelector(".gd-prompt"); pr.textContent = q.word + " ";
+    if (canSpeak) { const sp = document.createElement("button"); sp.type = "button"; sp.className = "gd-speak"; sp.textContent = "🔊"; sp.setAttribute("aria-label", "Odtwórz wymowę"); sp.addEventListener("click", () => speak(q.word)); pr.append(sp); }
+    const box = st.querySelector(".gd-options");
     q.a.forEach((text, j) => {
-      const b = document.createElement("button"); b.type = "button"; b.textContent = text;
+      const b = document.createElement("button"); b.type = "button"; b.className = "gd-option"; b.textContent = text;
       b.addEventListener("click", () => {
-        [...box.children].forEach((x) => { x.disabled = true; });
-        box.children[q.ok].classList.add("good");
-        if (j === q.ok) { score += 3; good++; $("qfeedback").textContent = PRAISE[qi] + " +3 💎"; owl(true); }
-        else { b.classList.add("bad"); $("qfeedback").textContent = "Prawie! Dobrze: " + q.a[q.ok]; }
-        $("qscore").textContent = "💎 " + score;
-        $("qbar").style.width = ((qi + 1) / 3 * 100) + "%";
-        $("qnext").textContent = qi === 2 ? "Zobacz ocenę" : "Dalej";
-        $("qnext").hidden = false;
-        $("qnext").focus();
+        if (locked) return; locked = true;
+        const ok = j === q.ok;
+        b.classList.add(ok ? "correct" : "wrong");
+        if (!ok) box.children[q.ok].classList.add("correct");
+        st.classList.add("answered");
+        if (ok) good++;
+        rychu(ok ? "cheer" : "sad");
+        qi++; progress();
+        timer = setTimeout(() => (qi < 3 ? render() : finish()), ok ? 900 : 1700);
       });
       box.append(b);
     });
   }
-  $("qsay").addEventListener("click", () => speak(QS[Math.min(qi, 2)].say));
-  $("qnext").addEventListener("click", () => {
-    if (qi === 3) { qi = 0; score = 0; good = 0; render(); return; }
-    qi++;
-    if (qi < 3) { render(); return; }
+  function finish() {
     const mark = [1, 3, 5, 6][good];
-    $("qcount").textContent = "Wynik";
-    $("qtext").textContent = "Ocena: " + mark + "!";
-    $("qsay").hidden = true;
-    $("qanswers").replaceChildren();
-    $("qfeedback").textContent = good === 3 ? "Celująco! Rychu jest dumny!" : good === 2 ? "2 z 3 dobrze. Bardzo ładnie!" : good + " z 3 dobrze. Spróbuj jeszcze raz!";
-    owl(good >= 2);
-    $("qnext").textContent = "Zagraj jeszcze raz";
-  });
+    const st = $("gdStage");
+    st.innerHTML = '<div class="gd-end"><div class="gd-big-rychu"></div><h3></h3><p></p><button type="button" class="gd-primary">Nowe pytania</button></div>';
+    st.querySelector(".gd-big-rychu").innerHTML = rychuSvg(good >= 2 ? "cheer" : "sad", 96);
+    st.querySelector("h3").textContent = "Ocena " + mark + " – " + MARKS[mark];
+    st.querySelector("p").textContent = good + "/3 dobrze. +" + (good * 3) + " 💎";
+    st.querySelector(".gd-primary").addEventListener("click", restart);
+    rychu(good >= 2 ? "cheer" : "sad", true);
+  }
+  function restart() { clearTimeout(timer); qi = 0; good = 0; QS = drawSet(); rychu("happy"); render(); }
+  $("gdQuit").addEventListener("click", restart);
+  rychu("happy");
   render();
 
   // Klasy 0–8: dane z aplikacji (słówka, lekcje, nowe ćwiczenia)
