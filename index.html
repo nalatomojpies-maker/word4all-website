@@ -161,11 +161,12 @@
     .gd-emoji .art { display: block; width: 1em; height: 1em; margin: 0 auto; }
     .gd-speak { border: 0; background: var(--card); border-radius: 50%; width: 44px; height: 44px; font-size: 1.2rem; cursor: pointer; vertical-align: middle; }
     .gd-stage { text-align: center; }
-    .gd-chip { display: flex; width: fit-content; max-width: 100%; flex-wrap: wrap; justify-content: center; gap: 4px 8px; margin: 4px auto 2px; padding: 4px 12px; background: var(--bg); border: 2px solid var(--border); border-radius: 999px; font-size: .85rem; font-weight: 800; color: var(--primary); }
+    .gd-stage.ended { display: flex; flex-direction: column; justify-content: center; }
+    .gd-chip { white-space: nowrap; flex-wrap: nowrap !important; display: flex; width: fit-content; max-width: 100%; flex-wrap: wrap; justify-content: center; gap: 4px 8px; margin: 4px auto 2px; padding: 4px 12px; background: var(--bg); border: 2px solid var(--border); border-radius: 999px; font-size: .85rem; font-weight: 800; color: var(--primary); }
     .gd-chip .task { color: var(--muted); font-weight: 700; }
     .gd-chip .task::before { content: "·"; margin-right: 8px; }
-    .gd-emoji { font-size: 4.6rem; line-height: 1.15; margin: 6px 0; animation: gd-pop .4s; }
-    .gd-prompt { font-size: clamp(1.8rem, 6vw, 2.4rem); font-weight: 800; margin: 6px 0 4px; }
+    .gd-emoji { font-size: 4.6rem; height: 1.15em; line-height: 1.15; margin: 6px 0; display: flex; align-items: center; justify-content: center; animation: gd-pop .4s; }
+    .gd-prompt { font-size: clamp(1.8rem, 6vw, 2.4rem); font-weight: 800; margin: 6px 0 4px; height: 1.35em; line-height: 1.35; white-space: nowrap; }
     .gd-hint { color: var(--muted); margin: 0 0 8px; }
     .gd-options { display: grid; gap: 10px; margin-top: 12px; grid-template-columns: 1fr 1fr; }
     .gd-option { padding: 14px; font-size: 1.1rem; border: 3px solid var(--border); background: var(--card); border-radius: 18px; cursor: pointer; font-weight: 700; transition: transform .1s; min-height: 56px; }
@@ -261,6 +262,7 @@
     .final { text-align: center; padding: 8px 0 32px; }
     .final h2 { margin-bottom: 14px; }
     footer { border-top: 2.5px solid var(--ink); background: var(--paper); padding: 18px 0; font-size: .92rem; color: var(--ink-soft); }
+    .foot-links { display: flex; gap: 18px; }
     footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
     @media (max-width: 900px) {
       .hero .wrap, .parents, .author-row, .faq { grid-template-columns: 1fr; }
@@ -534,7 +536,7 @@
   </section>
 </main>
 <footer>
-  <div class="wrap"><span>WORD4ALL, darmowa nauka angielskiego dla klas 0–8</span><a href="#kontakt">Kontakt</a></div>
+  <div class="wrap"><span>WORD4ALL, darmowa nauka angielskiego dla klas 0–8</span><span class="foot-links"><a href="https://nalatomojpies-maker.github.io/sp5eoe/">Strona z innymi projektami autora</a><a href="#kontakt">Kontakt</a></span></div>
 </footer>
 <script>
   // Wpisz tutaj adres, pod którym działa aplikacja. Zmieni wszystkie przyciski "Otwórz aplikację".
@@ -653,7 +655,7 @@
   }
   function render() {
     const q = QS[qi], st = $("gdStage");
-    locked = false; st.className = "gd-stage"; progress();
+    locked = false; st.className = "gd-stage"; st.style.minHeight = ""; progress();
     st.innerHTML = '<div class="gd-chip"><span></span><span class="task">znaczenie po polsku</span></div><div class="gd-emoji" aria-hidden="true"></div><div class="gd-prompt"></div><p class="gd-hint">Wybierz polskie znaczenie</p><div class="gd-options"></div>';
     st.querySelector(".gd-chip span").textContent = q.chip;
     st.querySelector(".gd-emoji").innerHTML = q.pic;
@@ -679,6 +681,7 @@
   function finish() {
     const mark = [1, 3, 5, 6][good];
     const st = $("gdStage");
+    st.style.minHeight = st.offsetHeight + "px"; st.classList.add("ended");
     st.innerHTML = '<div class="gd-end"><div class="gd-big-rychu"></div><h3></h3><p></p><button type="button" class="gd-primary">Nowe pytania</button></div>';
     st.querySelector(".gd-big-rychu").innerHTML = rychuSvg(good >= 2 ? "cheer" : "sad", 96);
     st.querySelector("h3").textContent = "Ocena " + mark + " – " + MARKS[mark];
