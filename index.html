@@ -141,7 +141,7 @@
     /* Demo: kartka z zadaniem */
     .demo { display: grid; grid-template-columns: .9fr 1.1fr; gap: 28px; align-items: center; }
     .demo-copy p { margin-bottom: 18px; }
-    .quiz { background: var(--white); border: 2.5px solid var(--ink); border-radius: 22px; box-shadow: 8px 8px 0 var(--ink); padding: 24px 26px; position: relative; min-height: 360px; }
+    .quiz { background: var(--white); border: 2.5px solid var(--ink); border-radius: 22px; box-shadow: 8px 8px 0 var(--ink); padding: 24px 26px; position: relative; }
     .quiz-top { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: .95rem; color: var(--ink-soft); }
     .quiz-top b { color: var(--ink); }
     .track { height: 10px; background: var(--grid); border-radius: 999px; margin: 12px 0 20px; overflow: hidden; }
@@ -157,7 +157,13 @@
     .answers button.bad { background: #ffe3e1; border-color: var(--red); }
     .feedback { min-height: 1.6em; margin: 14px 0 10px; font-family: var(--hand); font-size: 1.7rem; color: var(--red); line-height: 1.1; }
     .quiz .btn { width: 100%; justify-content: center; }
-    .quiz .note { font-size: .82rem; color: var(--ink-soft); margin: 12px 0 0; }
+    .feedback:empty { display: none; }
+    .fb-row { display: flex; align-items: center; gap: 12px; }
+    .fb-row .feedback { margin: 14px 0 10px; }
+    .happy-owl { flex: none; width: 72px; height: 72px; margin: 8px 0 4px; transform-origin: 50% 100%; }
+    .happy-owl.cheer { animation: owl-hop .9s ease-out 2; }
+    @keyframes owl-hop { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-14px) rotate(-6deg); } 50% { transform: translateY(0) rotate(0); } 75% { transform: translateY(-7px) rotate(6deg); } }
+    @media (prefers-reduced-motion: reduce) { .happy-owl.cheer { animation: none; } }
 
     /* Klasy: wybór 0–8 */
     .grades { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
@@ -348,9 +354,24 @@
         <div class="track" aria-hidden="true"><i id="qbar"></i></div>
         <div class="q-row"><h3 id="qtext">Co znaczy „apple”?</h3><button type="button" class="say" id="qsay" aria-label="Posłuchaj wymowy" hidden>🔊</button></div>
         <div class="answers" id="qanswers"><button type="button">jabłko</button><button type="button">gruszka</button><button type="button">banan</button></div>
+        <div class="fb-row">
+        <svg class="happy-owl" id="qowl" viewBox="0 0 120 120" aria-hidden="true" hidden>
+          <ellipse cx="22" cy="52" rx="11" ry="27" fill="#6e4520" stroke="#24306b" stroke-width="3" transform="rotate(-38 22 52)"/>
+          <ellipse cx="98" cy="52" rx="11" ry="27" fill="#6e4520" stroke="#24306b" stroke-width="3" transform="rotate(38 98 52)"/>
+          <ellipse cx="60" cy="70" rx="36" ry="42" fill="#8a5a2b" stroke="#24306b" stroke-width="3"/>
+          <path d="M34 36 38 16l14 13zM86 36l-4-20-14 13z" fill="#8a5a2b" stroke="#24306b" stroke-width="3" stroke-linejoin="round"/>
+          <ellipse cx="60" cy="84" rx="23" ry="26" fill="#f6dfb8"/>
+          <path d="M48 82q5 4 10 0M62 90q5 4 10 0M52 98q5 4 10 0" stroke="#d6ad73" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <circle cx="46" cy="52" r="14" fill="#fff" stroke="#24306b" stroke-width="3"/>
+          <circle cx="74" cy="52" r="14" fill="#fff" stroke="#24306b" stroke-width="3"/>
+          <path d="M39 55q7-9 14 0M67 55q7-9 14 0" stroke="#24306b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="34" cy="66" rx="5" ry="3" fill="#ff8fa3" opacity=".7"/><ellipse cx="86" cy="66" rx="5" ry="3" fill="#ff8fa3" opacity=".7"/>
+          <path d="M53 62h14l-7 10z" fill="#f5a524" stroke="#24306b" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M45 111l-6 7h14zM75 111l-6 7h14z" fill="#f5a524" stroke="#24306b" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
         <p class="feedback" id="qfeedback"></p>
+        </div>
         <button type="button" class="btn go" id="qnext" hidden>Dalej</button>
-        <p class="note">Demo na stronie nie zapisuje postępów w aplikacji.</p>
         <noscript><p>Włącz JavaScript, żeby zagrać w demo.</p></noscript>
       </div>
     </div>
@@ -578,6 +599,10 @@
   function speak(text) {
     try { const u = new SpeechSynthesisUtterance(text); u.lang = "en-GB"; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
   }
+  function owl(show) {
+    const o = $("qowl"); o.toggleAttribute("hidden", !show); o.classList.remove("cheer");
+    if (show) { void o.getBoundingClientRect(); o.classList.add("cheer"); }
+  }
   function render() {
     const q = QS[qi];
     $("qcount").textContent = "Pytanie " + (qi + 1) + " z 3";
@@ -585,6 +610,7 @@
     $("qscore").textContent = "💎 " + score;
     $("qbar").style.width = (qi / 3 * 100) + "%";
     $("qfeedback").textContent = "";
+    owl(false);
     $("qnext").hidden = true;
     $("qsay").hidden = !canSpeak;
     const box = $("qanswers"); box.replaceChildren();
@@ -593,7 +619,7 @@
       b.addEventListener("click", () => {
         [...box.children].forEach((x) => { x.disabled = true; });
         box.children[q.ok].classList.add("good");
-        if (j === q.ok) { score += 3; good++; $("qfeedback").textContent = PRAISE[qi] + " +3 💎"; }
+        if (j === q.ok) { score += 3; good++; $("qfeedback").textContent = PRAISE[qi] + " +3 💎"; owl(true); }
         else { b.classList.add("bad"); $("qfeedback").textContent = "Prawie! Dobrze: " + q.a[q.ok]; }
         $("qscore").textContent = "💎 " + score;
         $("qbar").style.width = ((qi + 1) / 3 * 100) + "%";
@@ -614,7 +640,8 @@
     $("qtext").textContent = "Ocena: " + mark + "!";
     $("qsay").hidden = true;
     $("qanswers").replaceChildren();
-    $("qfeedback").textContent = good === 3 ? "Celująco! Rychu jest dumny 🦉" : good + " z 3 dobrze. Spróbuj jeszcze raz!";
+    $("qfeedback").textContent = good === 3 ? "Celująco! Rychu jest dumny!" : good === 2 ? "2 z 3 dobrze. Bardzo ładnie!" : good + " z 3 dobrze. Spróbuj jeszcze raz!";
+    owl(good >= 2);
     $("qnext").textContent = "Zagraj jeszcze raz";
   });
   render();
