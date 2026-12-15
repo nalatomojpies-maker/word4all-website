@@ -130,6 +130,56 @@
     .shots figure:nth-child(even) .phone { transform: rotate(1.5deg); }
     .shots figcaption { margin-top: 12px; text-align: center; font-weight: 500; font-size: .95rem; }
     .shots figcaption small { display: block; color: var(--ink-soft); font-weight: 400; }
+    /* Skip link i menu */
+    .skip { position: absolute; left: 12px; top: -80px; z-index: 50; background: var(--white); border: 2.5px solid var(--ink); border-radius: 12px; padding: 10px 14px; font-weight: 600; }
+    .skip:focus { top: 12px; }
+    .menu { display: flex; gap: 20px; font-weight: 500; font-size: .95rem; }
+    .menu a { text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
+    .menu a:hover { border-bottom-color: var(--red); }
+    html { scroll-padding-top: 76px; }
+
+    /* Demo: kartka z zadaniem */
+    .demo { display: grid; grid-template-columns: .9fr 1.1fr; gap: 28px; align-items: center; }
+    .demo-copy p { margin-bottom: 18px; }
+    .quiz { background: var(--white); border: 2.5px solid var(--ink); border-radius: 22px; box-shadow: 8px 8px 0 var(--ink); padding: 24px 26px; position: relative; min-height: 360px; }
+    .quiz-top { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: .95rem; color: var(--ink-soft); }
+    .quiz-top b { color: var(--ink); }
+    .track { height: 10px; background: var(--grid); border-radius: 999px; margin: 12px 0 20px; overflow: hidden; }
+    .track i { display: block; height: 100%; width: 0; background: var(--marker); border-right: 2px solid var(--ink); transition: width .3s ease; }
+    .q-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .quiz h3 { font-size: clamp(1.4rem, 3vw, 1.8rem); }
+    .say { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); font-size: 1.2rem; cursor: pointer; }
+    .answers { display: grid; gap: 10px; }
+    .answers button { font: inherit; font-weight: 500; text-align: left; padding: 12px 16px; border-radius: 14px; border: 2px solid var(--ink); background: var(--white); color: var(--ink); cursor: pointer; min-height: 48px; }
+    .answers button:hover:not(:disabled) { background: #fff8d6; }
+    .answers button:disabled { cursor: default; }
+    .answers button.good { background: #dff5e3; border-color: #2a8a46; }
+    .answers button.bad { background: #ffe3e1; border-color: var(--red); }
+    .feedback { min-height: 1.6em; margin: 14px 0 10px; font-family: var(--hand); font-size: 1.7rem; color: var(--red); line-height: 1.1; }
+    .quiz .btn { width: 100%; justify-content: center; }
+    .quiz .note { font-size: .82rem; color: var(--ink-soft); margin: 12px 0 0; }
+
+    /* Klasy: wybór 0–8 */
+    .grades { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+    .grades button { font-family: var(--head); font-weight: 800; font-size: 1.4rem; min-height: 52px; border: 2.5px solid var(--ink); border-radius: 14px; background: var(--white); color: var(--ink); cursor: pointer; }
+    .grades button[aria-pressed="true"] { background: var(--marker); box-shadow: 3px 3px 0 var(--ink); }
+    .grades button small { display: block; font-family: var(--body); font-weight: 400; font-size: .68rem; margin-top: -4px; }
+    .grade-panel { background: var(--white); border: 2.5px solid var(--ink); border-radius: 22px; padding: 22px 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 30px; }
+    .grade-panel h3 { font-size: 1.6rem; grid-column: 1 / -1; }
+    .grade-panel h3 small { font-family: var(--body); font-weight: 400; font-size: 1rem; color: var(--ink-soft); margin-left: 8px; }
+    .gp-nums { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 26px; color: var(--ink-soft); }
+    .gp-nums b { font-family: var(--head); font-size: 1.5rem; color: var(--ink); margin-left: 4px; }
+    .grade-panel h4 { margin: 8px 0 8px; font-size: .95rem; font-weight: 600; }
+    .grade-panel ul { margin: 0; padding-left: 18px; }
+    .grade-panel li { margin: 3px 0; }
+
+    .exam { margin-top: 18px; background: var(--marker); border: 2.5px solid var(--ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--ink); padding: 22px 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; align-items: center; }
+    .exam h3 { font-size: 1.5rem; margin-bottom: 6px; }
+    .exam p { margin: 0; }
+    .exam-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .exam-list li { background: var(--white); border: 2px solid var(--ink); border-radius: 12px; padding: 10px 12px; font-weight: 600; font-size: .95rem; }
+    .exam-extra { grid-column: 1 / -1; border-top: 2px dashed rgba(36, 48, 107, .35); padding-top: 12px; font-size: .97rem; }
+
     /* Ćwiczenia: plan według klas */
     .ladder { display: grid; gap: 10px; }
     .rung { display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: center; }
@@ -194,6 +244,11 @@
       .features { grid-template-columns: 1fr; }
       .features li:nth-last-child(2) { border-bottom: 1px dashed var(--grid); }
       .numbers { grid-template-columns: 1fr 1fr; gap: 14px; }
+      .menu { display: none; }
+      .demo { grid-template-columns: 1fr; }
+      .grades { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .grade-panel { grid-template-columns: 1fr; }
+      .exam { grid-template-columns: 1fr; }
       .shots { grid-template-columns: repeat(4, 62%); overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 14px; }
       .shots figure { scroll-snap-align: center; }
     }
@@ -220,21 +275,23 @@
   </style>
 </head>
 <body>
+<a class="skip" href="#main">Przejdź do treści</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#" aria-label="WORD4ALL – na górę strony"><span aria-hidden="true">🦉</span>WORD4ALL</a>
-    <a class="btn small go app-link" href="#">Otwórz aplikację</a>
+    <nav class="menu" aria-label="Menu"><a href="#demo">Wypróbuj</a><a href="#funkcje">Funkcje</a><a href="#klasy">Klasy</a><a href="#rodzice">Rodzice</a><a href="#pytania">Pytania</a></nav>
+    <a class="btn small go app-link" href="https://nalatomojpies-maker.github.io/word4all-game/">Otwórz aplikację</a>
   </div>
 </header>
-<main>
+<main id="main">
   <section class="hero">
     <div class="wrap">
       <div>
         <h1>Angielski, który dzieci <mark>chcą</mark> ćwiczyć</h1>
         <p class="lead">Darmowa aplikacja bez reklam do nauki słówek i gramatyki od zerówki do klasy 8. Uczy sowa Rychu, a za postępy są klejnoty, odznaki i gierki.</p>
         <div class="cta">
-          <a class="btn go app-link" href="#">Zacznij naukę za darmo</a>
-          <a href="#funkcje" class="muted">Co jest w środku?</a>
+          <a class="btn go app-link" href="https://nalatomojpies-maker.github.io/word4all-game/">Zacznij naukę za darmo</a>
+          <a href="#demo" class="muted">Wypróbuj w 30 sekund</a>
         </div>
         <div class="facts"><span>bez opłat i reklam</span><span>bez konta</span><span>telefon i komputer</span></div>
       </div>
@@ -271,11 +328,30 @@
           <p>Bez abonamentu, okresu próbnego i ukrytych opłat. Wszystkie ćwiczenia, lekcje, nagrody i gry są możliwe do zdobycia od pierwszego dnia. Dobrowolne wsparcie autora jest skierowane do rodziców, nigdy do dzieci.</p>
         </div>
         <div class="numbers">
-          <div><b>12</b>rodzajów ćwiczeń</div>
-          <div><b>~70</b>lekcji gramatyki</div>
-          <div><b>16</b>gier do zdobycia</div>
-          <div><b>0–8</b>od zerówki do 8. klasy</div>
+          <div><b>1347</b>słówek i zwrotów</div>
+          <div><b>156</b>lekcji w 71 tematach</div>
+          <div><b>634</b>ćwiczenia w lekcjach</div>
+          <div><b>255</b>rysunków słówek</div>
         </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="demo">
+    <div class="wrap demo">
+      <div class="demo-copy">
+        <h2>Spróbuj, zanim zainstalujesz</h2>
+        <p class="muted">Trzy pytania, tak jak w zadaniu dnia. Za dobrą odpowiedź są klejnoty, a Rychu wystawia ocenę.</p>
+        <a class="btn go app-link" href="https://nalatomojpies-maker.github.io/word4all-game/">Pełna aplikacja</a>
+      </div>
+      <div class="quiz" aria-live="polite">
+        <div class="quiz-top"><span id="qcount">Pytanie 1 z 3</span><b id="qscore">💎 0</b></div>
+        <div class="track" aria-hidden="true"><i id="qbar"></i></div>
+        <div class="q-row"><h3 id="qtext">Co znaczy „apple”?</h3><button type="button" class="say" id="qsay" aria-label="Posłuchaj wymowy" hidden>🔊</button></div>
+        <div class="answers" id="qanswers"><button type="button">jabłko</button><button type="button">gruszka</button><button type="button">banan</button></div>
+        <p class="feedback" id="qfeedback"></p>
+        <button type="button" class="btn go" id="qnext" hidden>Dalej</button>
+        <p class="note">Demo na stronie nie zapisuje postępów w aplikacji.</p>
+        <noscript><p>Włącz JavaScript, żeby zagrać w demo.</p></noscript>
       </div>
     </div>
   </section>
@@ -288,19 +364,21 @@
       <div class="page">
         <ul class="features">
           <li><span class="ico">🎯</span><h3>Zadanie dnia</h3><p>Trzy krótkie ćwiczenia dziennie. Za każde są klejnoty, a za całość premia, większa za kolejne dni z rzędu.</p></li>
-          <li><span class="ico">🎓</span><h3>Ścieżka nauki</h3><p>Ok. 70 lekcji gramatyki od „Hello!” po Present Perfect. Najpierw karta z wyjaśnieniem, potem ćwiczenia.</p></li>
+          <li><span class="ico">🎓</span><h3>Ścieżka nauki</h3><p>156 lekcji w 71 tematach, od „Hello!” po stronę bierną. Najpierw karta z wyjaśnieniem i przykładami, potem ćwiczenia.</p></li>
           <li><span class="ico">📖</span><h3>Podgląd materiału, druk i PDF</h3><p>Wszystkie słówka i lekcje z wybranego zakresu, z wymową i wyszukiwarką. Listę słówek wydrukujesz lub zapiszesz jako PDF.</p></li>
-          <li><span class="ico">🔁</span><h3>Tłumaczenie w obie strony</h3><p>Od klasy 4 dziecko ćwiczy z angielskiego na polski, z polskiego na angielski albo na zmianę.</p></li>
+          <li><span class="ico">🔁</span><h3>Tłumaczenie w obie strony</h3><p>Od klasy 4 z angielskiego na polski, z polskiego na angielski albo na zmianę. Pisownia brytyjska i amerykańska (colour, color) jest uznawana.</p></li>
+          <li><span class="ico">🎴</span><h3>Przykłady na fiszkach</h3><p>Każde z 1347 haseł ma na odwrocie fiszki przykładowe zdanie po angielsku i po polsku.</p></li>
+          <li><span class="ico">🖍️</span><h3>Rysunki zamiast zdjęć</h3><p>255 rysunków słówek dla najmłodszych, spójnych i czytelnych nawet na małym ekranie.</p></li>
           <li><span class="ico">🦉</span><h3>Sowa Rychu</h3><p>Osobisty trener, który wita, chwali i pociesza. Mówi do dziewczynki i do chłopca we właściwej formie.</p></li>
-          <li><span class="ico">🎁</span><h3>Nagrody i gierki</h3><p>Klejnoty wymienia się na dowcipy, zagadki i 16 łagodnych gier, w których nikt nie ponosi szkody.</p></li>
+          <li><span class="ico">🎁</span><h3>Nagrody i gierki</h3><p>Klejnoty wymienia się na dowcipy, zagadki i 16 łagodnych gier. Pierwsze nagrody otwiera zadanie dnia, kolejne co 2 ćwiczenia.</p></li>
           <li><span class="ico">🏆</span><h3>Odznaki i poziomy</h3><p>Dziesiątki drobnych celów, żeby zawsze była kolejna odznaka w zasięgu ręki.</p></li>
           <li><span class="ico">📊</span><h3>Wyniki</h3><p>Wykresy aktywności, kalendarz nauki, oceny i słówka do powtórki.</p></li>
           <li><span class="ico">⭐</span><h3>Własne słowa</h3><p>Wklej słówka z kartkówki, a aplikacja podpowie tłumaczenia.</p></li>
           <li><span class="ico">📱</span><h3>Telefon i komputer</h3><p>Zainstalujesz ją na telefonie i komputerze. Po pierwszym otwarciu działa bez internetu.</p></li>
           <li><span class="ico">👨‍👩‍👧</span><h3>Przewodnik dla rodziców</h3><p>W Profilu jest szczegółowy opis wszystkich funkcji ze zrzutami ekranu i odpowiedziami na pytania.</p></li>
-          <li><span class="ico">🎨</span><h3>Motywy i tryb cichy</h3><p>Sześć motywów, w tym ciemny i dla niedowidzących, oraz nauka bez dźwięku.</p></li>
+          <li><span class="ico">🎨</span><h3>Motywy i tryb cichy</h3><p>Sześć motywów, w tym ciemny i dla niedowidzących. W trybie cichym wszystkie lekcje działają bez lektora.</p></li>
         </ul>
-        <p class="lab"><span class="hand">W przygotowaniu:</span>w aplikacji są też funkcje eksperymentalne. To pomysły, które być może kiedyś znajdą się w finalnej wersji.</p>
+        <p class="lab"><span class="hand">Ciągle rozwijam aplikację:</span>co jakiś czas będą dochodzić nowe rzeczy.</p>
       </div>
     </div>
   </section>
@@ -318,18 +396,28 @@
       </div>
     </div>
   </section>
-  <section class="sec">
+  <section class="sec" id="klasy">
     <div class="wrap">
       <div class="sec-head">
         <h2>Ćwiczenia rosną razem z dzieckiem</h2>
-        <p class="muted">Najmłodsi uczą się z obrazków i dźwięku, starsi piszą, układają zdania i odmieniają czasowniki.</p>
+        <p class="muted">Wybierz klasę i zobacz, czego dziecko będzie się uczyć.</p>
       </div>
-      <div class="ladder">
-        <div class="rung"><div class="lvl">Zerówka<small>5–6 lat</small></div><div class="tags"><span class="tag">👂 Wskaż obrazek</span><span class="tag">🧠 Memory</span><span class="tag">🎴 Fiszki</span></div></div>
-        <div class="rung"><div class="lvl">Klasa 1<small>7 lat</small></div><div class="tags"><span class="tag">🖼️ Obrazki</span><span class="tag">🔗 Łączenie par</span><span class="tag">🔤 Układanka z liter</span></div></div>
-        <div class="rung"><div class="lvl">Klasa 2<small>8 lat</small></div><div class="tags"><span class="tag">✅ Test wyboru</span><span class="tag">🔡 Brakujące litery</span></div></div>
-        <div class="rung"><div class="lvl">Klasa 3<small>9 lat</small></div><div class="tags"><span class="tag">⌨️ Wpisywanie</span><span class="tag">🧩 Układanie zdań</span><span class="tag">🎧 Dyktando</span></div></div>
-        <div class="rung"><div class="lvl">Klasa 5<small>11 lat</small></div><div class="tags"><span class="tag">⏪ Czasowniki nieregularne</span></div></div>
+      <div class="grades" role="group" aria-label="Wybierz klasę">
+        <button type="button" data-g="0" aria-pressed="true">0<small>zerówka</small></button><button type="button" data-g="1" aria-pressed="false">1</button><button type="button" data-g="2" aria-pressed="false">2</button><button type="button" data-g="3" aria-pressed="false">3</button><button type="button" data-g="4" aria-pressed="false">4</button><button type="button" data-g="5" aria-pressed="false">5</button><button type="button" data-g="6" aria-pressed="false">6</button><button type="button" data-g="7" aria-pressed="false">7</button><button type="button" data-g="8" aria-pressed="false">8</button>
+      </div>
+      <div class="grade-panel" id="gpanel" aria-live="polite">
+        <h3>Zerówka <small>5–6 lat</small></h3>
+        <div class="gp-nums"><span>Nowe słówka i zwroty: <b>53</b></span><span>Tematy: <b>7</b></span><span>Lekcje: <b>11</b></span></div>
+        <div><h4>Przykładowe lekcje</h4><ul><li>Hello!</li><li>Kolory</li><li>Liczby 1–5</li><li>Zwierzęta</li></ul></div>
+        <div><h4>Nowe ćwiczenia</h4><ul><li>👂 Wskaż obrazek</li><li>🧠 Memory</li><li>🎴 Fiszki</li></ul></div>
+      </div>
+      <div class="exam">
+        <div>
+          <h3>Klasa 8: przed egzaminem</h3>
+          <p>Temat „Egzamin – strategie i przykłady” uczy, jak podejść do zadań egzaminacyjnych. To pomoc w powtórkach, a nie pełny arkusz.</p>
+        </div>
+        <ul class="exam-list"><li>📖 Czytanie ze zrozumieniem</li><li>💬 Reakcje językowe</li><li>✉️ Krótki e-mail</li><li>🎧 Jak słuchać nagrania</li></ul>
+        <p class="exam-extra"><b>Angielski dodatkowy – dla chętnych:</b> used to, second conditional i mowa zależna. Te tematy nie liczą się do postępu klasy, więc nikt nie musi ich robić.</p>
       </div>
     </div>
   </section>
@@ -344,7 +432,7 @@
       </ol>
     </div>
   </section>
-  <section class="sec">
+  <section class="sec" id="rodzice">
     <div class="wrap parents">
       <div>
         <h2>Dla rodziców i nauczycieli</h2>
@@ -352,6 +440,7 @@
           <li><b>Słownictwo według podstawy programowej</b>, osobno dla każdej klasy.</li>
           <li><b>Bez kont i reklam.</b> Postępy zostają na urządzeniu dziecka i nie są wysyłane na serwer.</li>
           <li><b>Własne dowcipy i zagadki</b> dobrane do wieku, bez treści z internetu.</li>
+          <li><b>Filtr brzydkich słów</b> po polsku i angielsku pilnuje imienia i słówek dodawanych przez dziecko.</li>
           <li><b>Łagodne gry.</b> Muchy odpływają w bańkach, a żabka po nieudanym skoku po prostu wraca na start.</li>
           <li><b>Wydruk słówek.</b> Listę słówek i lekcji z wybranego zakresu wydrukujesz lub zapiszesz jako PDF.</li>
           <li><b>Przewodnik dla rodziców i opiekunów</b> w Profilu opisuje każdą funkcję ze zrzutami ekranu.</li>
@@ -360,11 +449,11 @@
       <div class="install">
         <h3>Zainstaluj na telefonie lub komputerze</h3>
         <p>Otwórz WORD4ALL w przeglądarce, a aplikacja sama zaproponuje instalację. Uruchamia się jak zwykła aplikacja i po pierwszym otwarciu działa bez internetu.</p>
-        <a class="btn small app-link" href="#">Otwórz aplikację</a>
+        <a class="btn small app-link" href="https://nalatomojpies-maker.github.io/word4all-game/">Otwórz aplikację</a>
       </div>
     </div>
   </section>
-  <section class="sec">
+  <section class="sec" id="pytania">
     <div class="wrap">
       <div class="sec-head"><h2>Pytania i odpowiedzi</h2></div>
       <div class="faq">
@@ -375,6 +464,8 @@
         <details><summary>Czy działa bez internetu?</summary><p>Tak, po pierwszym otwarciu, także po instalacji na telefonie lub komputerze. Internet jest potrzebny tylko do tłumaczenia własnych słów.</p></details>
         <details><summary>Jak wydrukować słówka?</summary><p>Trening → Ustawienia treningu → Podejrzyj materiał → Drukuj / PDF. W oknie drukowania wybierz drukarkę albo „Zapisz jako PDF”.</p></details>
         <details><summary>Czy mogę dodać własne słówka?</summary><p>Tak. Wklej listę słów, a aplikacja podpowie tłumaczenia. Ćwiczysz je potem w zbiorze „Dodane słowa”.</p></details>
+        <details><summary>Czy dziecko trafi na nieodpowiednie treści?</summary><p>Nie ma reklam, czatu ani treści pobieranych z internetu. Dowcipy i zagadki są napisane specjalnie do aplikacji, a filtr blokuje brzydkie słowa w imieniu i dodawanych słówkach.</p></details>
+        <details><summary>Czy przygotuje do egzaminu ósmoklasisty?</summary><p>Pomoże w powtórkach: w klasie 8 jest temat ze strategiami do czytania, reakcji językowych, e-maila i słuchania. Nie zastępuje jednak pełnych arkuszy egzaminacyjnych.</p></details>
         <details><summary>Gdzie znajdę dokładną instrukcję?</summary><p>W aplikacji: Profil → Przewodnik dla rodziców i opiekunów. Opisuje wszystkie funkcje i ustawienia, ze zrzutami ekranu.</p></details>
       </div>
     </div>
@@ -406,7 +497,7 @@
   <section class="final">
     <div class="wrap">
       <h2>Zacznij dziś. To nic nie kosztuje.</h2>
-      <a class="btn go app-link" href="#">Otwórz WORD4ALL</a>
+      <a class="btn go app-link" href="https://nalatomojpies-maker.github.io/word4all-game/">Otwórz WORD4ALL</a>
     </div>
   </section>
 </main>
@@ -415,7 +506,7 @@
 </footer>
 <script>
   // Wpisz tutaj adres, pod którym działa aplikacja. Zmieni wszystkie przyciski "Otwórz aplikację".
-  const APP_URL = "https://nalatomojpies-maker.github.io/wordol/";
+  const APP_URL = "https://nalatomojpies-maker.github.io/word4all-game/";
   document.querySelectorAll(".app-link").forEach(function (link) { link.href = APP_URL; });
   // Kontakt: adres nie występuje w kodzie HTML ani w czytelnej postaci w skrypcie.
   // Składa się dopiero po kliknięciu i poprawnej odpowiedzi na pytanie (z pułapką dla botów i opóźnieniem).
@@ -471,6 +562,87 @@
       if (event.key === "Enter") { event.preventDefault(); submit(); }
     });
   })();
+</script>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  // Demo: trzy pytania jak w zadaniu dnia
+  const QS = [
+    { q: "Co znaczy „apple”?", say: "apple", a: ["jabłko", "gruszka", "banan"], ok: 0 },
+    { q: "Uzupełnij: She ___ happy.", say: "She is happy.", a: ["am", "is", "are"], ok: 1 },
+    { q: "Ktoś mówi „Thank you!”. Co odpowiesz?", say: "Thank you!", a: ["Good night!", "See you!", "You're welcome!"], ok: 2 },
+  ];
+  const PRAISE = ["Brawo!", "Super!", "Świetnie!"];
+  let qi = 0, score = 0, good = 0;
+  const canSpeak = "speechSynthesis" in window;
+  function speak(text) {
+    try { const u = new SpeechSynthesisUtterance(text); u.lang = "en-GB"; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+  }
+  function render() {
+    const q = QS[qi];
+    $("qcount").textContent = "Pytanie " + (qi + 1) + " z 3";
+    $("qtext").textContent = q.q;
+    $("qscore").textContent = "💎 " + score;
+    $("qbar").style.width = (qi / 3 * 100) + "%";
+    $("qfeedback").textContent = "";
+    $("qnext").hidden = true;
+    $("qsay").hidden = !canSpeak;
+    const box = $("qanswers"); box.replaceChildren();
+    q.a.forEach((text, j) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = text;
+      b.addEventListener("click", () => {
+        [...box.children].forEach((x) => { x.disabled = true; });
+        box.children[q.ok].classList.add("good");
+        if (j === q.ok) { score += 3; good++; $("qfeedback").textContent = PRAISE[qi] + " +3 💎"; }
+        else { b.classList.add("bad"); $("qfeedback").textContent = "Prawie! Dobrze: " + q.a[q.ok]; }
+        $("qscore").textContent = "💎 " + score;
+        $("qbar").style.width = ((qi + 1) / 3 * 100) + "%";
+        $("qnext").textContent = qi === 2 ? "Zobacz ocenę" : "Dalej";
+        $("qnext").hidden = false;
+        $("qnext").focus();
+      });
+      box.append(b);
+    });
+  }
+  $("qsay").addEventListener("click", () => speak(QS[Math.min(qi, 2)].say));
+  $("qnext").addEventListener("click", () => {
+    if (qi === 3) { qi = 0; score = 0; good = 0; render(); return; }
+    qi++;
+    if (qi < 3) { render(); return; }
+    const mark = [1, 3, 5, 6][good];
+    $("qcount").textContent = "Wynik";
+    $("qtext").textContent = "Ocena: " + mark + "!";
+    $("qsay").hidden = true;
+    $("qanswers").replaceChildren();
+    $("qfeedback").textContent = good === 3 ? "Celująco! Rychu jest dumny 🦉" : good + " z 3 dobrze. Spróbuj jeszcze raz!";
+    $("qnext").textContent = "Zagraj jeszcze raz";
+  });
+  render();
+
+  // Klasy 0–8: dane z aplikacji (słówka, lekcje, nowe ćwiczenia)
+  const G = [
+    ["Zerówka", "5–6 lat", 53, 7, ["Hello!", "Kolory", "Liczby 1–5", "Zwierzęta"], ["👂 Wskaż obrazek", "🧠 Memory", "🎴 Fiszki"], 11],
+    ["Klasa 1", "7 lat", 85, 9, ["Liczby 6–10", "W klasie", "Rodzina", "Ubrania"], ["🖼️ Obrazki", "🔗 Łączenie par", "🔤 Układanka z liter"], 15],
+    ["Klasa 2", "8 lat", 128, 8, ["Dni tygodnia", "I am, you are, he is", "I like…", "I have got…"], ["✅ Test wyboru", "🔡 Brakujące litery"], 16],
+    ["Klasa 3", "9 lat", 197, 10, ["a / an", "Liczba mnoga", "I can…", "Która godzina?"], ["⌨️ Wpisywanie", "🧩 Układanie zdań", "🎧 Dyktando"], 15],
+    ["Klasa 4", "10 lat", 190, 8, ["To be", "Have got", "Can", "There is / There are"], ["🔁 Tłumaczenie w obie strony"], 20],
+    ["Klasa 5", "11 lat", 182, 7, ["Present Simple", "Present Continuous", "Past Simple – regularne", "Jak dojść?"], ["⏪ Czasowniki nieregularne"], 19],
+    ["Klasa 6", "12 lat", 174, 7, ["Past Simple – nieregularne", "Future: will", "Future: going to", "Stopniowanie przymiotników"], [], 19],
+    ["Klasa 7", "13 lat", 148, 7, ["Present Perfect", "Past Continuous", "Zdania warunkowe 0 i 1", "who, which, where, whose"], ["⭐ Dla chętnych: Used to"], 19],
+    ["Klasa 8", "14 lat", 136, 8, ["Strona bierna", "Przedimki a, an, the", "Present Perfect czy Past Simple?", "📝 Egzamin – strategie i przykłady"], ["⭐ Dla chętnych: Second conditional i mowa zależna"], 22],
+  ];
+  function li(list, el) { list.forEach((t) => { const x = document.createElement("li"); x.textContent = t; el.append(x); }); }
+  document.querySelectorAll("[data-g]").forEach((btn) => btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-g]").forEach((x) => x.setAttribute("aria-pressed", String(x === btn)));
+    const g = G[Number(btn.dataset.g)], p = $("gpanel");
+    p.innerHTML = '<h3></h3><div class="gp-nums"><span>Nowe słówka i zwroty: <b></b></span><span>Tematy: <b></b></span><span>Lekcje: <b></b></span></div><div><h4>Przykładowe lekcje</h4><ul></ul></div><div><h4>Nowe ćwiczenia</h4><ul></ul></div>';
+    p.querySelector("h3").innerHTML = g[0] + " <small></small>"; p.querySelector("h3 small").textContent = g[1];
+    const b = p.querySelectorAll(".gp-nums b"); b[0].textContent = g[2]; b[1].textContent = g[3]; b[2].textContent = g[6];
+    const uls = p.querySelectorAll("ul"); li(g[4], uls[0]);
+    li(g[5].length ? g[5] : ["Wszystkie 12 rodzajów ćwiczeń, trudniejsze słówka i zdania"], uls[1]);
+    uls[1].previousElementSibling.textContent = Number(btn.dataset.g) >= 7 ? "Nowe ćwiczenia i dodatki" : "Nowe ćwiczenia";
+  }));
+}
 </script>
 </body>
 </html>
