@@ -9,7 +9,8 @@ Strona informacyjna gry WORD4ALL, darmowej aplikacji do nauki angielskiego dla u
 
 - bez opłat, reklam i zakładania konta,
 - działa na telefonie i komputerze,
-- 12 rodzajów ćwiczeń, około 70 lekcji gramatyki i 16 gier do zdobycia,
+- 1347 słówek i zwrotów, 156 lekcji w 71 tematach, 634 ćwiczenia, 12 rodzajów ćwiczeń i 16 gier do zdobycia,
+- w klasie 8 temat ze strategiami egzaminacyjnymi,
 - zadanie dnia, ścieżka nauki, podgląd materiału z drukiem i PDF,
 - sowa Rychu jako osobisty trener.
 
